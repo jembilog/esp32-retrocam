@@ -57,3 +57,18 @@ A custom-built 3MP portable retro digital camera powered by **ESP32-CAM (OV3660)
 | **`OK` Button (Center)** | `GPIO 13` (`IO13`) | None (Direct) | `GND` | `~0` |
 | **`< / -` Button (Left)** | `GPIO 13` (`IO13`) | `2.2kΩ` | `GND` | `~406` |
 | **`> / +` Button (Right)** | `GPIO 13` (`IO13`) | `6.8kΩ` | `GND` | `~1039` |
+
+---
+
+## Arduino IDE Setup & Flashing
+
+1. **Board Package:** Install `esp32` by Espressif Systems via **Boards Manager** and select **AI Thinker ESP32-CAM**.
+2. **Required Libraries** (install via **Library Manager**):
+   * `Adafruit GFX Library`
+   * `Adafruit ST7735 and ST7789 Library`
+   * `TJpg_Decoder` by Bodmer
+3. **Upload Steps:**
+   * Unplug `U0T` and `U0R` jumper wires from the ESP32-CAM.
+   * Stack the ESP32-CAM onto the **ESP32-CAM-MB** programmer board and connect via USB.
+   * Set **Upload Speed** to `115200` and click **Upload**.
+   * Reconnect `U0T` and `U0R` after upload completes and power on.
