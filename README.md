@@ -72,3 +72,12 @@ A custom-built 3MP portable retro digital camera powered by **ESP32-CAM (OV3660)
    * Stack the ESP32-CAM onto the **ESP32-CAM-MB** programmer board and connect via USB.
    * Set **Upload Speed** to `115200` and click **Upload**.
    * Reconnect `U0T` and `U0R` after upload completes and power on.
+
+---
+
+## Controls Guide
+
+* **Shoot Photo:** Press `SHUTTER` anytime in viewfinder mode to capture and save a high-resolution `.jpg` to the SD card.
+* **Open Menu:** Press `<` or `>` to open the bottom settings bar.
+* **Browse Settings:** Use `<` and `>` to cycle through `FILTER`, `BRIGHT`, `CONTR`, `SATUR`, `SECRET NOTE`, and `CLOSE MENU`.
+* **Edit Values:** Press `OK` to highlight a setting in yellow, adjust with `<` (`-`) or `>` (`+`), and press `OK` again to confirm.
