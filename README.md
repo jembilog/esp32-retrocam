@@ -18,11 +18,42 @@ A custom-built 3MP portable retro digital camera powered by **ESP32-CAM (OV3660)
 ## Wiring & Pinout
 
 ### 1. Power Circuit (`3.7V LiPo` → `5V Regulated`)
-```text
-[2000mAh LiPo +/-] ──► [TP4056 B+/B-]
-[TP4056 OUT+] ──► [Power Switch] ──► [5V Boost VIN+]
-[TP4056 OUT-] ─────────────────────► [5V Boost VIN-]
-[5V Boost VOUT+ (5.0V)] ──┬──► [ESP32-CAM 5V] & [TFT VCC]
-                          └──► [Capacitor (+)]
-[5V Boost VOUT- (GND)]  ──┬──► [ESP32-CAM GND] & [TFT GND / CS]
-                          └──► [Capacitor (-)]
+
+| From | To | Notes |
+| :--- | :--- | :--- |
+| **LiPo Battery `+` (Red)** | **TP4056 `+` (next to `B-`)** | Battery positive terminal |
+| **LiPo Battery `-` (Black)** | **TP4056 `B-`** | Battery negative terminal |
+| **TP4056 `+` (next to `OUT-`)** | **Power Switch (Input Pin)** | Protected battery output |
+| **Power Switch (Output Pin)** | **5V Boost Converter `VIN+`** | Physical on/off cutoff |
+| **TP4056 `OUT-`** | **5V Boost Converter `VIN-`** | Protected ground return |
+| **5V Boost Converter `VOUT+` (`5.0V`)** | **ESP32-CAM `5V` + TFT `VCC` + Capacitor `+`** | Regulated 5V main rail |
+| **5V Boost Converter `VOUT-` (`GND`)** | **ESP32-CAM `GND` + TFT `GND` + Capacitor `-`** | Common system ground |
+
+---
+
+### 2. 1.8" ST7735 TFT Display → ESP32-CAM
+
+> **Note:** Unplug `GPIO 1` (`U0T`) and `GPIO 3` (`U0R`) while flashing code via the ESP32-CAM-MB board. Leave `GPIO 2` (`IO2`) unconnected so 1-bit `SD_MMC` writes reliably.
+
+| ST7735 Pin | ESP32-CAM Pin | Function |
+| :--- | :--- | :--- |
+| **VCC** | `5V` | Display logic & onboard 3.3V regulator power |
+| **GND** | `GND` | Common ground |
+| **CS** | `GND` | Tied LOW (`TFT_CS = -1`) |
+| **RESET** | `3V3` | Held HIGH (`TFT_RST = -1`) |
+| **A0 (DC)** | `GPIO 4` (`IO4`) | Data/Command *(cover onboard white LED with black tape)* |
+| **SDA (MOSI)** | `GPIO 1` (`U0T`) | Hardware SPI Data |
+| **SCK** | `GPIO 3` (`U0R`) | Hardware SPI Clock |
+| **LED** | `3V3` | Backlight power *(never connect to 5V)* |
+
+---
+
+### 3. 4-Button Controls & Resistor Ladder
+
+| Control / Component | Pin 1 Connection | Resistor | Pin 2 Connection | Expected ADC Value |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pull-Up Resistor** | `3V3` | `20kΩ` | `GPIO 13` (`IO13`) | `~4095` (Idle) |
+| **`SHUTTER` Button** | `GPIO 12` (`IO12`) | None (Direct) | `GND` | Digital `LOW` |
+| **`OK` Button (Center)** | `GPIO 13` (`IO13`) | None (Direct) | `GND` | `~0` |
+| **`< / -` Button (Left)** | `GPIO 13` (`IO13`) | `2.2kΩ` | `GND` | `~406` |
+| **`> / +` Button (Right)** | `GPIO 13` (`IO13`) | `6.8kΩ` | `GND` | `~1039` |
