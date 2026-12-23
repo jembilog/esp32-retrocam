@@ -14,3 +14,15 @@ A custom-built 3MP portable retro digital camera powered by **ESP32-CAM (OV3660)
 * **4-Button Physical Interface:** Dedicated `SHUTTER` button paired with a single-pin 3-resistor ladder (`<`, `OK`, `>`) for navigating settings and viewing a built-in Easter-egg note screen.
   
 * **Portable LiPo Power System:** Rechargeable via USB-C with full over-discharge protection and a regulated 5V boost rail.
+
+## Wiring & Pinout
+
+### 1. Power Circuit (`3.7V LiPo` → `5V Regulated`)
+```text
+[2000mAh LiPo +/-] ──► [TP4056 B+/B-]
+[TP4056 OUT+] ──► [Power Switch] ──► [5V Boost VIN+]
+[TP4056 OUT-] ─────────────────────► [5V Boost VIN-]
+[5V Boost VOUT+ (5.0V)] ──┬──► [ESP32-CAM 5V] & [TFT VCC]
+                          └──► [Capacitor (+)]
+[5V Boost VOUT- (GND)]  ──┬──► [ESP32-CAM GND] & [TFT GND / CS]
+                          └──► [Capacitor (-)]
