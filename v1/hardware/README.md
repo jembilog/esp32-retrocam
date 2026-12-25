@@ -88,7 +88,6 @@ Keep the battery disconnected while wiring. If you use an MT3608, set its output
 
 ### Step 1: Power path
 
-<img src="images/step1-power.jpg" alt="Power path wiring" width="600">
 
 1. Battery + to TP4056 B+, and battery − to TP4056 B−.
 2. TP4056 OUT+ to one switch pin, and the other switch pin to boost VIN+.
@@ -100,7 +99,6 @@ Do not connect B− to the common ground. It would bypass the battery protection
 
 ### Step 2: TFT screen
 
-<img src="images/step2-tft.jpg" alt="TFT screen wiring" width="600">
 
 | TFT pin | Connects to |
 | --- | --- |
@@ -117,7 +115,6 @@ Leave GPIO 2 unconnected. Cover the onboard flash LED with black tape.
 
 ### Step 3: Navigation buttons
 
-<img src="images/step3-nav-buttons.jpg" alt="Navigation button wiring" width="600">
 
 1. Connect the 20 kΩ resistor between 3V3 and GPIO 13.
 2. OK: GPIO 13 → button → GND.
@@ -126,7 +123,6 @@ Leave GPIO 2 unconnected. Cover the onboard flash LED with black tape.
 
 ### Step 4: Shutter button
 
-<img src="images/step4-shutter.jpg" alt="Shutter button wiring" width="600">
 
 Connect the button between GPIO 12 and GND. No resistor is needed.
 
