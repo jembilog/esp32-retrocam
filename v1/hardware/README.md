@@ -2,7 +2,6 @@
 
 Hardware for esp32-retrocam. The same hardware is used from version 1 through version 3.
 
-<img src="images/camera.jpg" alt="Assembled camera" width="500">
 
 ## Files
 
