@@ -48,7 +48,7 @@ Charges the battery at 1A. Its DW01A and FS8205A chips protect the battery from 
 
 Raises the battery's voltage to a steady 5V for the ESP32-CAM and screen.
 
-### Electrolytic Capacitor (100–470 µF, 10V or 16V) ×1
+### Electrolytic Capacitor (100–470 µF, 10V or 16V) ×1 (Optional)
 
 <img src="images/part-capacitor.jpg" alt="Capacitor" width="300">
 
